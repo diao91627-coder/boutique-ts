@@ -1,0 +1,13 @@
+body {
+  font-family: Arial, sans-serif;
+  padding: 16px;
+}
+
+#listeProduits {
+  margin-top: 12px;
+  padding-left: 20px;
+}
+
+#status {
+  font-style: italic;
+}

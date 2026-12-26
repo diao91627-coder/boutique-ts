@@ -10,6 +10,7 @@ export type Produit = {
   prix: number;
   categorie: Categorie;
   stock: number;
+  images?:string;
 };
 
 export type LignePanier = {

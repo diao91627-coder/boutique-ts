@@ -7,6 +7,45 @@
     <title>Mini-boutique</title>
   </head>
   <body>
+    <body>
+  <header id="entete">
+    <h1>Mini-boutique</h1>
+    <p>Panier : <span id="compteur">0</span> article(s)</p>
+  </header>
+
+  <main id="page">
+    <section>
+      <div id="filtres">
+        <input
+          type="search"
+          id="recherche"
+          placeholder="Rechercher un produit"
+        />
+
+        <select id="filtre-categorie">
+          <option value="toutes">Toutes</option>
+          <option value="vetements">Vêtements</option>
+          <option value="chaussures">Chaussures</option>
+          <option value="accessoires">Accessoires</option>
+          <option value="maison">Maison</option>
+        </select>
+      </div>
+
+      <div id="catalogue" class="grille">
+      </div>
+    </section>
+
+    <aside id="panier">
+      <h2>Mon panier</h2>
+      <ul id="lignes-panier"></ul>
+      <p class="total">
+        Total : <strong id="total">0 F CFA</strong>
+      </p>
+    </aside>
+  </main>
+
+  <script type="module" src="/src/main.ts"></script>
+</body>
    
 
     <script type="module" src="/src/main.ts"></script>

@@ -1,13 +1,90 @@
+
+* {
+  box-sizing: border-box;
+}
+
 body {
   font-family: Arial, sans-serif;
+  margin: 0;
   padding: 16px;
+  background-color: #f4f4f4;
+  color: #333;
 }
 
-#listeProduits {
-  margin-top: 12px;
-  padding-left: 20px;
+#entete {
+  background-color: #222;
+  color: white;
+  padding: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
 }
 
-#status {
-  font-style: italic;
+#entete h1 {
+  margin: 0;
+}
+
+#page {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 24px;
+  margin-top: 24px;
+}
+
+#filtres {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+#recherche,
+#filtre-categorie {
+  padding: 10px;
+  font-size: 16px;
+}
+
+#catalogue {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.carte {
+  background-color: white;
+  padding: 16px;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+}
+
+.prix {
+  font-weight: bold;
+}
+
+#panier {
+  background-color: white;
+  padding: 20px;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+}
+
+.total {
+  border-top: 1px solid #ddd;
+  padding-top: 12px;
+  font-weight: bold;
+}
+
+button {
+  padding: 10px 14px;
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+@media (max-width: 700px) {
+  #page {
+    grid-template-columns: 1fr;
+  }
 }

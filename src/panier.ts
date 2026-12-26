@@ -1,5 +1,5 @@
 import type { LignePanier, Produit, Resume } from "./types.ts";
-
+// Étape 12 : on n'ajoute jamais plus d'exemplaires que le stock disponible.
 export function quantiteDans(panier: LignePanier[], idProduit: number): number {
   return panier.find((l) => l.produit.id === idProduit)?.quantite ?? 0;
 }

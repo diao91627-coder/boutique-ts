@@ -2,6 +2,8 @@ import "./style.css";
 import { formatPrix, trierProduits, estTri } from "./outils.ts";
 import type { Produit, LignePanier, Tri } from "./types.ts";
 import { catalogue } from "./catalogue.ts";
+import { texteVersPanier } from "./outils";
+import {  panierVersTexte } from "./outils";
 import {
   ajouterAuPanier,
   retirerDuPanier,
@@ -29,7 +31,8 @@ const filtreCategorie = trouver<HTMLSelectElement>("#filtre-categorie");
 const messageVide = trouver<HTMLParagraphElement>("#panier-vide");
 const boutonVider = trouver<HTMLButtonElement>("#vider");
 
-let panier: LignePanier[] = [];
+const CLE_PANIER = "boutique-panier";
+let panier: LignePanier[] = texteVersPanier(localStorage.getItem(CLE_PANIER), catalogue);
 let tri: Tri = "aucun";
 let codePromo = "";
 const formPromo = trouver<HTMLFormElement>("#form-promo");
@@ -101,6 +104,7 @@ function afficherCatalogue(): void {
 
 function afficherPanier(): void {
   listePanier.replaceChildren();
+  localStorage.setItem(CLE_PANIER, panierVersTexte(panier));
 
 
 panier.forEach((ligne) => {

@@ -8,3 +8,4 @@ Petite boutique en TypeScript avec panier, recherche et filtre.
 npm install
 npm run dev
 ```
+

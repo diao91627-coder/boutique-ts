@@ -1,12 +1,14 @@
 import "./style.css";
 import { formatPrix } from "./outils.ts";
-import type { Produit } from "./types.ts";
+// import type { Produit } from "./types.ts";
+import type { Produit, LignePanier } from "./types.ts";
 import { catalogue } from "./catalogue.ts";
-
- 
-
-
- 
+import {
+    ajouterAuPanier,
+    retirerDuPanier,
+    nombreArticles,
+    totalPanier
+} from "./panier.ts";
 
  function trouver<T extends HTMLElement>(selecteur: string): T {
     const element = document.querySelector<T>(selecteur);
@@ -30,7 +32,6 @@ const champRecherche = trouver<HTMLInputElement>("#recherche");
 const filtreCategorie = trouver<HTMLSelectElement>("#filtre-categorie");
 
 
-
 function creerCarte(produit: Produit): HTMLElement {
     const carte = document.createElement("article");
     carte.className = "carte";
@@ -50,14 +51,49 @@ function creerCarte(produit: Produit): HTMLElement {
         bouton.disabled = true;
     } else {
         bouton.textContent = "Ajouter au panier";
+        bouton.addEventListener("click", () => {
+    panier = ajouterAuPanier(panier, produit);
+    afficherPanier();
+});
     }
+    
 
     carte.append(titre, prix, bouton);
 
     return carte;
+    
 }
+function afficherPanier(): void {
+    listePanier.replaceChildren();
+
+    panier.forEach(ligne => {
+        const element = document.createElement("li");
+
+        const texte = document.createElement("span");
+        texte.textContent =
+            `${ligne.produit.nom} x ${ligne.quantite} - ${formatPrix(ligne.produit.prix * ligne.quantite)}`;
+
+        const boutonRetirer = document.createElement("button");
+        boutonRetirer.textContent = "Retirer";
+        boutonRetirer.type = "button";
+
+        boutonRetirer.addEventListener("click", () => {
+            panier = retirerDuPanier(panier, ligne.produit.id);
+            afficherPanier();
+        });
+
+        element.append(texte, boutonRetirer);
+        listePanier.append(element);
+    });
+
+    compteur.textContent = String(nombreArticles(panier));
+    zoneTotal.textContent = formatPrix(totalPanier(panier));
+}
+
 
 function afficherCatalogue(): void {
     zoneCatalogue.replaceChildren(...catalogue.map(creerCarte));
 }
 afficherCatalogue();
+let panier: LignePanier[] = [];
+afficherPanier();

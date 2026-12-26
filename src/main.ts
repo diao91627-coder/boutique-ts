@@ -7,7 +7,8 @@ import {
   retirerDuPanier,
   nombreArticles,
   totalPanier,
-  quantiteDans
+  quantiteDans,
+  changerQuantite
 } from "./panier.ts";
 
 function trouver<T extends HTMLElement>(selecteur: string): T {
@@ -91,20 +92,29 @@ function afficherCatalogue(): void {
 function afficherPanier(): void {
   listePanier.replaceChildren();
 
-  panier.forEach((ligne) => {
+
+panier.forEach((ligne) => {
     const element = document.createElement("li");
-    const texte = document.createElement("span");
-    texte.textContent = `${ligne.quantite} x ${ligne.produit.nom} : ${formatPrix(ligne.produit.prix * ligne.quantite)}`;
+    const id = ligne.produit.id;
 
-    const retirer = document.createElement("button");
-    retirer.type = "button";
-    retirer.textContent = "Retirer";
-    retirer.addEventListener("click", () => {
-      panier = retirerDuPanier(panier, ligne.produit.id);
-      afficherPanier();
-    });
+    const bouton = (label: string, action: () => void) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.textContent = label;
+      b.addEventListener("click", () => {
+        action();
+        afficherPanier();
+      });
+      return b;
+    };
 
-    element.append(texte, retirer);
+    const moins = bouton("-", () => (panier = changerQuantite(panier, id, -1)));
+    const plus = bouton("+", () => (panier = changerQuantite(panier, id, 1)));
+    plus.disabled = ligne.quantite >= ligne.produit.stock;
+    const retirer = bouton("Retirer", () => (panier = retirerDuPanier(panier, id)));
+
+    const texte = `${ligne.produit.nom} : ${formatPrix(ligne.produit.prix * ligne.quantite)}`;
+    element.append(moins, ` ${ligne.quantite} `, plus, ` ${texte} `, retirer);
     listePanier.append(element);
   });
 
